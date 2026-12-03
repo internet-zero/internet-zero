@@ -44,51 +44,45 @@ def fetch_subset_font_data_uri(family: str, weights: str, text: str) -> str:
 
 
 def build_svg() -> str:
-    # Collect all text rendered in Caveat and Newsreader for minimal font subsets
     caveat_text = (
         "internet-zero"
-        "Shipping Agentic Systems"
-        "Akshay Reddy — agentic systems, LLM infra, and pre-deploy evals"
-        "What I build"
-        "agentic systems"
-        "pre-deploy evals"
-        "llm infra & graphs"
-        "Impact, measured"
-        "Accuracy"
+        "Agentic Systems at Scale"
+        "Akshay Reddy — Senior Staff AI Engineer @ ServiceNow · ex-Asato AI · ex-CNRS Paris"
+        "Architecture & ownership"
+        "real-time voice & agents"
+        "orchestration, memory & evals"
+        "llm infra & 0→1 platforms"
+        "Production impact, measured"
+        "Voice Ack Latency"
+        "Agent Accuracy"
         "Response Time"
-        "Knowledge Graph"
+        "TensorRT Speed"
+        "−48%"
         "+16 pts"
         "8× faster"
-        "7.5× @ 99%"
+        "3.2× tput"
+        "Career arc"
         "Patents, honors & education"
-        "Build agents that measure before they ship."
+        "Design the runtime, measure the evals, ship at scale."
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,·—–−→%+<>€@/()&-×"
     )
     newsreader_text = (
-        "Bangalore · Senior Staff AI Engineer @ ServiceNow"
-        "20+ production agents"
-        "80% → 96%+ accuracy lift"
-        "<30 s down from 3–5 min"
-        "150 ms TensorRT inference"
-        "20+ production agents built for real workflows, tool use, and autonomous execution."
-        "500+ eval cases gating every release — pushing accuracy from 80% to 96%+."
-        "150 ms TensorRT inference and a 4k → 30k asset knowledge graph at 99%."
-        "Before After (production)"
-        "80% 96%+ 3–5 min <30 s 4k 30k"
-        "Category Highlights Details"
-        "AI Patents 3 filed agent-construction · data-products · payment-prediction-ml"
-        "Honors 3 awards Mistral AI Hackathon 1st · TotalEnergies Scholar €32k · EU Blue Horizon 2020"
-        "Education MSc & B.E. MSc Data Science, École Polytechnique (Paris) · B.E., National Institute of Engineering"
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,·—–→%+<>€@/()&-:"
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+        "0123456789.,·—–−→%+<>€@/()&-×:Éé'\"!?"
     )
 
     caveat_700 = fetch_subset_font_data_uri("Caveat", "wght@700", caveat_text)
     caveat_500 = fetch_subset_font_data_uri("Caveat", "wght@500", caveat_text)
-    news_400 = fetch_subset_font_data_uri("Newsreader", "opsz,wght@6..72,400", newsreader_text)
-    news_600 = fetch_subset_font_data_uri("Newsreader", "opsz,wght@6..72,600", newsreader_text)
+    news_400 = fetch_subset_font_data_uri(
+        "Newsreader", "opsz,wght@6..72,400", newsreader_text
+    )
+    news_600 = fetch_subset_font_data_uri(
+        "Newsreader", "opsz,wght@6..72,600", newsreader_text
+    )
 
-    W, H = 960, 1280
+    W, H = 960, 1590
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Akshay Reddy (internet-zero) — Senior Staff AI Engineer at ServiceNow. Agentic systems, LLM infra, and evals.">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Akshay Reddy (internet-zero) — Senior Staff AI Software Engineer at ServiceNow, ex-Asato AI, ex-CNRS Paris. Agentic systems, real-time voice, LLM infra, evals, and 3 AI patents.">
   <defs>
     <style>
       @font-face {{
@@ -147,7 +141,7 @@ def build_svg() -> str:
       <stop offset="100%" stop-color="#22c3f3"/>
     </linearGradient>
 
-    <!-- FreeHand diagonal hatch pattern for "Before" bars -->
+    <!-- FreeHand diagonal hatch pattern for baseline bars -->
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
       <rect width="6" height="6" fill="#ffffff"/>
       <line x1="0" y1="0" x2="0" y2="6" stroke="#8b919b" stroke-width="2"/>
@@ -169,192 +163,256 @@ def build_svg() -> str:
     <rect x="0" y="0" width="{W}" height="{H}" fill="#ffffff"/>
     <rect x="0" y="0" width="{W}" height="{H}" fill="url(#grid)"/>
   </g>
-  <!-- Crisp border so white paper frames cleanly on both GitHub Light and Dark themes -->
   <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="none" stroke="#d5d9df" stroke-width="1.5"/>
 
   <!-- ═══ TOP BAR ═══ -->
-  <g transform="translate(52, 54)">
+  <g transform="translate(52, 52)">
     <text x="0" y="0" class="hand" font-size="30" font-weight="700" fill="url(#spectrum)">internet-zero</text>
     <path d="M 0 7 Q 60 2 122 6" fill="none" stroke="url(#underline-grad)" stroke-width="3.5" stroke-linecap="round"/>
-    <text x="{W - 104}" y="-4" text-anchor="end" class="ui muted" font-size="15">Bangalore · Senior Staff AI Engineer @ ServiceNow</text>
+    <text x="{W - 104}" y="-4" text-anchor="end" class="ui muted" font-size="14.5">Bangalore · 8+ yrs AI Systems · Paris → India</text>
   </g>
 
   <!-- ═══ HERO ═══ -->
-  <g transform="translate({W // 2}, 168)">
-    <!-- Slightly tilted handwritten title, FreeHand style -->
-    <g transform="rotate(-1.8)">
-      <text x="108" y="0" text-anchor="end" class="hand ink" font-size="78" font-weight="700">Shipping Agentic</text>
-      <text x="132" y="0" text-anchor="start" class="hand accent" font-size="78" font-weight="700">Systems</text>
-      <!-- Hand-drawn red rough ellipse circling "Systems" -->
-      <ellipse cx="238" cy="-20" rx="124" ry="44" fill="none" stroke="#e5383f" stroke-width="3.4" filter="url(#rough)"/>
+  <g transform="translate({W // 2}, 162)">
+    <g transform="rotate(-1.6)">
+      <text x="150" y="0" text-anchor="end" class="hand ink" font-size="80" font-weight="700">Agentic Systems at</text>
+      <text x="174" y="0" text-anchor="start" class="hand accent" font-size="80" font-weight="700">Scale</text>
+      <ellipse cx="246" cy="-22" rx="92" ry="42" fill="none" stroke="#e5383f" stroke-width="3.4" filter="url(#rough)"/>
     </g>
 
-    <!-- Subtitle -->
-    <text x="0" y="56" text-anchor="middle" class="hand muted" font-size="30" font-weight="500">Akshay Reddy — agentic systems, LLM infra, and pre-deploy evals</text>
+    <text x="0" y="54" text-anchor="middle" class="hand muted" font-size="28" font-weight="500">Akshay Reddy — Senior Staff AI Engineer @ ServiceNow · ex-Asato AI · ex-CNRS Paris</text>
 
-    <!-- Signature FreeHand spectrum brush stroke -->
-    <path d="M -150 80 Q 0 73 150 81" fill="none" stroke="url(#underline-grad)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M -165 78 Q 0 71 165 79" fill="none" stroke="url(#underline-grad)" stroke-width="5.5" stroke-linecap="round"/>
   </g>
 
-  <!-- ═══ MARGIN METRICS STRIP (FreeHand .margin) ═══ -->
-  <g transform="translate(0, 326)">
-    <g transform="translate(150, 0)" text-anchor="middle">
-      <text x="0" y="0" class="ui ink" font-size="40" font-weight="600">20+</text>
-      <text x="0" y="25" class="ui muted" font-size="14.5">production agents</text>
+  <!-- ═══ HEADLINE METRICS STRIP (FreeHand .margin) ═══ -->
+  <g transform="translate(0, 314)">
+    <g transform="translate(116, 0)" text-anchor="middle">
+      <text x="0" y="0" class="ui ink" font-size="34" font-weight="600">&lt;500 ms</text>
+      <text x="0" y="23" class="ui muted" font-size="13.5">voice first-audio</text>
     </g>
-    <g transform="translate(370, 0)" text-anchor="middle">
-      <text x="0" y="0" class="ui ink" font-size="40" font-weight="600">80% → 96%+</text>
-      <text x="0" y="25" class="ui muted" font-size="14.5">accuracy lift</text>
+    <g transform="translate(292, 0)" text-anchor="middle">
+      <text x="0" y="0" class="ui ink" font-size="34" font-weight="600">20+</text>
+      <text x="0" y="23" class="ui muted" font-size="13.5">prod agents · led 5 eng</text>
     </g>
-    <g transform="translate(612, 0)" text-anchor="middle">
-      <text x="0" y="0" class="ui ink" font-size="40" font-weight="600">&lt;30 s</text>
-      <text x="0" y="25" class="ui muted" font-size="14.5">down from 3–5 min</text>
+    <g transform="translate(494, 0)" text-anchor="middle">
+      <text x="0" y="0" class="ui ink" font-size="34" font-weight="600">80% → 96%+</text>
+      <text x="0" y="23" class="ui muted" font-size="13.5">accuracy · 500+ evals</text>
     </g>
-    <g transform="translate(812, 0)" text-anchor="middle">
-      <text x="0" y="0" class="ui ink" font-size="40" font-weight="600">150 ms</text>
-      <text x="0" y="25" class="ui muted" font-size="14.5">TensorRT inference</text>
+    <g transform="translate(698, 0)" text-anchor="middle">
+      <text x="0" y="0" class="ui ink" font-size="34" font-weight="600">3.2×</text>
+      <text x="0" y="23" class="ui muted" font-size="13.5">TensorRT · 150 ms</text>
+    </g>
+    <g transform="translate(852, 0)" text-anchor="middle">
+      <text x="0" y="0" class="ui ink" font-size="34" font-weight="600">3</text>
+      <text x="0" y="23" class="ui muted" font-size="13.5">AI patents filed</text>
     </g>
   </g>
 
-  <!-- ═══ SECTION 1: WHAT I BUILD (FreeHand .notes) ═══ -->
-  <g transform="translate({W // 2}, 422)">
-    <!-- Yellow highlighter stripe behind heading -->
-    <rect x="-106" y="-12" width="212" height="17" rx="2" fill="#ffe872"/>
-    <text x="0" y="0" text-anchor="middle" class="hand ink" font-size="40" font-weight="700">What I build</text>
+  <!-- ═══ SECTION 1: ARCHITECTURE & OWNERSHIP (FreeHand .notes) ═══ -->
+  <g transform="translate({W // 2}, 406)">
+    <rect x="-182" y="-12" width="364" height="17" rx="2" fill="#ffe872"/>
+    <text x="0" y="0" text-anchor="middle" class="hand ink" font-size="38" font-weight="700">Architecture &amp; ownership</text>
   </g>
 
-  <g transform="translate(0, 476)">
+  <g transform="translate(0, 456)">
     <!-- Column 1 -->
-    <g transform="translate(178, 0)" text-anchor="middle">
-      <text x="0" y="0" class="hand fh" font-size="30" font-weight="700">agentic systems</text>
-      <text x="0" y="26" class="ui ink" font-size="15">20+ production agents built for</text>
-      <text x="0" y="48" class="ui ink" font-size="15">real workflows, tool use, and</text>
-      <text x="0" y="70" class="ui ink" font-size="15">autonomous execution.</text>
+    <g transform="translate(174, 0)" text-anchor="middle">
+      <text x="0" y="0" class="hand fh" font-size="28" font-weight="700">real-time voice &amp; agents</text>
+      <text x="0" y="26" class="ui ink" font-size="14.2">Tiered voice-speech queue at</text>
+      <text x="0" y="47" class="ui ink" font-size="14.2">ServiceNow: &lt;500 ms first audio,</text>
+      <text x="0" y="68" class="ui ink" font-size="14.2">parallel acks, interruption-aware</text>
+      <text x="0" y="89" class="ui ink" font-size="14.2">pacing (28.9% → 54.5% coverage).</text>
     </g>
     <!-- Column 2 -->
     <g transform="translate(480, 0)" text-anchor="middle">
-      <text x="0" y="0" class="hand fh" font-size="30" font-weight="700">pre-deploy evals</text>
-      <text x="0" y="26" class="ui ink" font-size="15">500+ eval cases gating every</text>
-      <text x="0" y="48" class="ui ink" font-size="15">release — pushing accuracy</text>
-      <text x="0" y="70" class="ui ink" font-size="15">from 80% to 96%+.</text>
+      <text x="0" y="0" class="hand fh" font-size="28" font-weight="700">orchestration, memory &amp; evals</text>
+      <text x="0" y="26" class="ui ink" font-size="14.2">Led 5 engineers on LangGraph</text>
+      <text x="0" y="47" class="ui ink" font-size="14.2">framework (20+ agents), 3-tier</text>
+      <text x="0" y="68" class="ui ink" font-size="14.2">vector memory, tenant ACLs, and</text>
+      <text x="0" y="89" class="ui ink" font-size="14.2">500+ promptfoo evals (−70% QA).</text>
     </g>
     <!-- Column 3 -->
-    <g transform="translate(782, 0)" text-anchor="middle">
-      <text x="0" y="0" class="hand fh" font-size="30" font-weight="700">llm infra &amp; graphs</text>
-      <text x="0" y="26" class="ui ink" font-size="15">150 ms TensorRT inference and</text>
-      <text x="0" y="48" class="ui ink" font-size="15">a 4k → 30k asset knowledge</text>
-      <text x="0" y="70" class="ui ink" font-size="15">graph at 99%.</text>
+    <g transform="translate(786, 0)" text-anchor="middle">
+      <text x="0" y="0" class="hand fh" font-size="28" font-weight="700">llm infra &amp; 0→1 platforms</text>
+      <text x="0" y="26" class="ui ink" font-size="14.2">Llama 3 70B LoRA + GraphRAG,</text>
+      <text x="0" y="47" class="ui ink" font-size="14.2">TensorRT (−65% lat, −75% size),</text>
+      <text x="0" y="68" class="ui ink" font-size="14.2">30+ data products (−80% query</text>
+      <text x="0" y="89" class="ui ink" font-size="14.2">dev), 4k → 30k KG at 99%.</text>
     </g>
   </g>
 
-  <!-- ═══ SECTION 2: IMPACT, MEASURED (FreeHand wobbly bar charts) ═══ -->
-  <g transform="translate({W // 2}, 626)">
-    <rect x="-136" y="-12" width="272" height="17" rx="2" fill="#ffe872"/>
-    <text x="0" y="0" text-anchor="middle" class="hand ink" font-size="40" font-weight="700">Impact, measured</text>
+  <!-- ═══ SECTION 2: PRODUCTION IMPACT, MEASURED (4 FreeHand wobbly bar charts) ═══ -->
+  <g transform="translate({W // 2}, 622)">
+    <rect x="-204" y="-12" width="408" height="17" rx="2" fill="#ffe872"/>
+    <text x="0" y="0" text-anchor="middle" class="hand ink" font-size="38" font-weight="700">Production impact, measured</text>
   </g>
 
   <!-- Legend -->
-  <g transform="translate({W // 2 - 122}, 658)">
+  <g transform="translate({W // 2 - 118}, 652)">
     <rect x="0" y="-11" width="13" height="13" fill="url(#hatch)" stroke="#25282e" stroke-width="1.4"/>
-    <text x="20" y="0" class="ui muted" font-size="14">Before</text>
-    <rect x="88" y="-11" width="13" height="13" fill="#f8436f" stroke="#25282e" stroke-width="1.4"/>
-    <text x="108" y="0" class="ui muted" font-size="14">After (production)</text>
+    <text x="20" y="0" class="ui muted" font-size="13.5">Baseline</text>
+    <rect x="92" y="-11" width="13" height="13" fill="#f8436f" stroke="#25282e" stroke-width="1.4"/>
+    <text x="112" y="0" class="ui muted" font-size="13.5">Shipped (prod)</text>
   </g>
 
-  <!-- 3 Hand-Drawn Bar Charts (baseline y=858, max bar height=140) -->
-  <g transform="translate(0, 686)">
-    <!-- Chart 1: Accuracy -->
-    <g transform="translate(92, 0)">
-      <text x="100" y="18" text-anchor="middle" class="hand ink" font-size="26" font-weight="700">Accuracy</text>
-      <text x="142" y="44" text-anchor="middle" class="hand fh" font-size="22" font-weight="700">+16 pts</text>
-      <!-- Before bar: 80% -> height 106 -->
-      <rect x="34" y="84" width="48" height="106" fill="url(#hatch)" stroke="#25282e" stroke-width="1.8" filter="url(#rough)"/>
-      <text x="58" y="76" text-anchor="middle" class="ui muted" font-size="13.5">80%</text>
-      <!-- After bar: 96%+ -> height 130 -->
-      <rect x="118" y="60" width="48" height="130" fill="#f8436f" stroke="#25282e" stroke-width="1.8" filter="url(#rough)"/>
-      <text x="142" y="102" text-anchor="middle" class="ui" font-size="14" font-weight="600" fill="#ffffff">96%+</text>
-      <!-- Hand-drawn x-axis -->
-      <line x1="12" y1="190" x2="188" y2="190" stroke="#25282e" stroke-width="2" filter="url(#rough)"/>
-      <text x="58" y="210" text-anchor="middle" class="ui muted" font-size="13">before</text>
-      <text x="142" y="210" text-anchor="middle" class="ui ink" font-size="13" font-weight="600">now</text>
+  <!-- 4 Hand-Drawn Bar Charts (each 184px wide, baseline y=176) -->
+  <g transform="translate(0, 678)">
+    <!-- Chart 1: Voice Ack Latency (ServiceNow) -->
+    <g transform="translate(56, 0)">
+      <text x="92" y="16" text-anchor="middle" class="hand ink" font-size="24" font-weight="700">Voice Ack Latency</text>
+      <text x="128" y="88" text-anchor="middle" class="hand fh" font-size="20" font-weight="700">−48%</text>
+      <!-- 3.51 s -> h=116 -->
+      <rect x="34" y="60" width="42" height="116" fill="url(#hatch)" stroke="#25282e" stroke-width="1.7" filter="url(#rough)"/>
+      <text x="55" y="52" text-anchor="middle" class="ui muted" font-size="12.5">3.51 s</text>
+      <!-- 1.81 s -> h=60 -->
+      <rect x="107" y="116" width="42" height="60" fill="#f8436f" stroke="#25282e" stroke-width="1.7" filter="url(#rough)"/>
+      <text x="128" y="108" text-anchor="middle" class="ui ink" font-size="12.5" font-weight="600">1.81 s</text>
+      <line x1="14" y1="176" x2="170" y2="176" stroke="#25282e" stroke-width="2" filter="url(#rough)"/>
+      <text x="55" y="195" text-anchor="middle" class="ui muted" font-size="12">before</text>
+      <text x="128" y="195" text-anchor="middle" class="ui ink" font-size="12" font-weight="600">now</text>
     </g>
 
-    <!-- Chart 2: Response Time (lower is better) -->
-    <g transform="translate(380, 0)">
-      <text x="100" y="18" text-anchor="middle" class="hand ink" font-size="26" font-weight="700">Response Time</text>
-      <text x="142" y="128" text-anchor="middle" class="hand fh" font-size="22" font-weight="700">8× faster</text>
-      <!-- Before bar: 3-5 min -> height 130 -->
-      <rect x="34" y="60" width="48" height="130" fill="url(#hatch)" stroke="#25282e" stroke-width="1.8" filter="url(#rough)"/>
-      <text x="58" y="51" text-anchor="middle" class="ui muted" font-size="13.5">3–5 min</text>
-      <!-- After bar: <30 s -> height 24 -->
-      <rect x="118" y="166" width="48" height="24" fill="#f8436f" stroke="#25282e" stroke-width="1.8" filter="url(#rough)"/>
-      <text x="142" y="157" text-anchor="middle" class="ui ink" font-size="13.5" font-weight="600">&lt;30 s</text>
-      <!-- Hand-drawn x-axis -->
-      <line x1="12" y1="190" x2="188" y2="190" stroke="#25282e" stroke-width="2" filter="url(#rough)"/>
-      <text x="58" y="210" text-anchor="middle" class="ui muted" font-size="13">before</text>
-      <text x="142" y="210" text-anchor="middle" class="ui ink" font-size="13" font-weight="600">now</text>
+    <!-- Chart 2: Agent Accuracy (Asato AI) -->
+    <g transform="translate(274, 0)">
+      <text x="92" y="16" text-anchor="middle" class="hand ink" font-size="24" font-weight="700">Agent Accuracy</text>
+      <text x="128" y="42" text-anchor="middle" class="hand fh" font-size="20" font-weight="700">+16 pts</text>
+      <!-- 80% -> h=96 -->
+      <rect x="34" y="80" width="42" height="96" fill="url(#hatch)" stroke="#25282e" stroke-width="1.7" filter="url(#rough)"/>
+      <text x="55" y="72" text-anchor="middle" class="ui muted" font-size="12.5">80%</text>
+      <!-- 96%+ -> h=116 -->
+      <rect x="107" y="60" width="42" height="116" fill="#f8436f" stroke="#25282e" stroke-width="1.7" filter="url(#rough)"/>
+      <text x="128" y="96" text-anchor="middle" class="ui" font-size="13" font-weight="600" fill="#ffffff">96%+</text>
+      <line x1="14" y1="176" x2="170" y2="176" stroke="#25282e" stroke-width="2" filter="url(#rough)"/>
+      <text x="55" y="195" text-anchor="middle" class="ui muted" font-size="12">before</text>
+      <text x="128" y="195" text-anchor="middle" class="ui ink" font-size="12" font-weight="600">now</text>
     </g>
 
-    <!-- Chart 3: Knowledge Graph -->
-    <g transform="translate(668, 0)">
-      <text x="100" y="18" text-anchor="middle" class="hand ink" font-size="26" font-weight="700">Knowledge Graph</text>
-      <text x="142" y="44" text-anchor="middle" class="hand fh" font-size="22" font-weight="700">7.5× @ 99%</text>
-      <!-- Before bar: 4k -> height 22 -->
-      <rect x="34" y="168" width="48" height="22" fill="url(#hatch)" stroke="#25282e" stroke-width="1.8" filter="url(#rough)"/>
-      <text x="58" y="159" text-anchor="middle" class="ui muted" font-size="13.5">4k</text>
-      <!-- After bar: 30k -> height 130 -->
-      <rect x="118" y="60" width="48" height="130" fill="#f8436f" stroke="#25282e" stroke-width="1.8" filter="url(#rough)"/>
-      <text x="142" y="102" text-anchor="middle" class="ui" font-size="14" font-weight="600" fill="#ffffff">30k</text>
-      <!-- Hand-drawn x-axis -->
-      <line x1="12" y1="190" x2="188" y2="190" stroke="#25282e" stroke-width="2" filter="url(#rough)"/>
-      <text x="58" y="210" text-anchor="middle" class="ui muted" font-size="13">before</text>
-      <text x="142" y="210" text-anchor="middle" class="ui ink" font-size="13" font-weight="600">now</text>
+    <!-- Chart 3: Response Time (Asato AI) -->
+    <g transform="translate(492, 0)">
+      <text x="92" y="16" text-anchor="middle" class="hand ink" font-size="24" font-weight="700">Response Time</text>
+      <text x="128" y="116" text-anchor="middle" class="hand fh" font-size="20" font-weight="700">8× faster</text>
+      <!-- 3-5 min -> h=116 -->
+      <rect x="34" y="60" width="42" height="116" fill="url(#hatch)" stroke="#25282e" stroke-width="1.7" filter="url(#rough)"/>
+      <text x="55" y="52" text-anchor="middle" class="ui muted" font-size="12.5">3–5 min</text>
+      <!-- <30 s -> h=22 -->
+      <rect x="107" y="154" width="42" height="22" fill="#f8436f" stroke="#25282e" stroke-width="1.7" filter="url(#rough)"/>
+      <text x="128" y="145" text-anchor="middle" class="ui ink" font-size="12.5" font-weight="600">&lt;30 s</text>
+      <line x1="14" y1="176" x2="170" y2="176" stroke="#25282e" stroke-width="2" filter="url(#rough)"/>
+      <text x="55" y="195" text-anchor="middle" class="ui muted" font-size="12">before</text>
+      <text x="128" y="195" text-anchor="middle" class="ui ink" font-size="12" font-weight="600">now</text>
+    </g>
+
+    <!-- Chart 4: TensorRT Throughput (CNRS / Uniris) -->
+    <g transform="translate(710, 0)">
+      <text x="92" y="16" text-anchor="middle" class="hand ink" font-size="24" font-weight="700">TensorRT Speed</text>
+      <text x="128" y="42" text-anchor="middle" class="hand fh" font-size="20" font-weight="700">3.2× tput</text>
+      <!-- 1.0x -> h=36 -->
+      <rect x="34" y="140" width="42" height="36" fill="url(#hatch)" stroke="#25282e" stroke-width="1.7" filter="url(#rough)"/>
+      <text x="55" y="132" text-anchor="middle" class="ui muted" font-size="12.5">1.0×</text>
+      <!-- 3.2x -> h=116 -->
+      <rect x="107" y="60" width="42" height="116" fill="#f8436f" stroke="#25282e" stroke-width="1.7" filter="url(#rough)"/>
+      <text x="128" y="96" text-anchor="middle" class="ui" font-size="13" font-weight="600" fill="#ffffff">3.2×</text>
+      <line x1="14" y1="176" x2="170" y2="176" stroke="#25282e" stroke-width="2" filter="url(#rough)"/>
+      <text x="55" y="195" text-anchor="middle" class="ui muted" font-size="12">base</text>
+      <text x="128" y="195" text-anchor="middle" class="ui ink" font-size="12" font-weight="600">150 ms</text>
     </g>
   </g>
 
-  <!-- ═══ SECTION 3: PATENTS, HONORS & EDUCATION (FreeHand academic table) ═══ -->
-  <g transform="translate({W // 2}, 968)">
-    <rect x="-206" y="-12" width="412" height="17" rx="2" fill="#ffe872"/>
-    <text x="0" y="0" text-anchor="middle" class="hand ink" font-size="40" font-weight="700">Patents, honors &amp; education</text>
+  <!-- ═══ SECTION 3: CAREER ARC (FreeHand academic table) ═══ -->
+  <g transform="translate({W // 2}, 942)">
+    <rect x="-86" y="-12" width="172" height="17" rx="2" fill="#ffe872"/>
+    <text x="0" y="0" text-anchor="middle" class="hand ink" font-size="38" font-weight="700">Career arc</text>
   </g>
 
-  <g transform="translate(52, 1002)">
-    <!-- Solid white paper strip behind table for crisp readability (matches FreeHand table background) -->
-    <rect x="0" y="0" width="856" height="162" fill="#ffffff"/>
+  <g transform="translate(52, 974)">
+    <rect x="0" y="0" width="856" height="190" fill="#ffffff"/>
 
-    <!-- Header rules -->
     <line x1="0" y1="0" x2="856" y2="0" stroke="#25282e" stroke-width="1.6"/>
-    <text x="8" y="24" class="ui muted" font-size="13.5">Category</text>
-    <text x="132" y="24" class="ui muted" font-size="13.5">Summary</text>
-    <text x="242" y="24" class="ui muted" font-size="13.5">Details</text>
-    <line x1="0" y1="36" x2="856" y2="36" stroke="#25282e" stroke-width="1.6"/>
+    <text x="8" y="23" class="ui muted" font-size="13">Organization</text>
+    <text x="148" y="23" class="ui muted" font-size="13">Role &amp; Tenure</text>
+    <text x="336" y="23" class="ui muted" font-size="13">Systems Shipped</text>
+    <line x1="0" y1="34" x2="856" y2="34" stroke="#25282e" stroke-width="1.6"/>
+
+    <!-- Row 1: ServiceNow -->
+    <text x="8" y="59" class="ui ink" font-size="14.5" font-weight="600">ServiceNow</text>
+    <text x="8" y="76" class="ui muted" font-size="12">Bangalore</text>
+    <text x="148" y="59" class="ui fh" font-size="14" font-weight="600">Senior Staff AI Eng</text>
+    <text x="148" y="76" class="ui muted" font-size="12">Aug 2026 – Present</text>
+    <text x="336" y="59" class="ui ink" font-size="14">Tiered voice-speech queue (&lt;500 ms first audio), parallel contextual</text>
+    <text x="336" y="77" class="ui ink" font-size="14">acks (3.51 s → 1.81 s), interruption-aware pacing (28.9% → 54.5%).</text>
+
+    <line x1="0" y1="88" x2="856" y2="88" stroke="#d5d9df" stroke-width="1"/>
+
+    <!-- Row 2: Asato AI -->
+    <text x="8" y="111" class="ui ink" font-size="14.5" font-weight="600">Asato AI</text>
+    <text x="8" y="128" class="ui muted" font-size="12">Bangalore</text>
+    <text x="148" y="111" class="ui ink" font-size="14" font-weight="600">Staff AI Engineer</text>
+    <text x="148" y="128" class="ui muted" font-size="12">Nov 2024 – Aug 2026</text>
+    <text x="336" y="111" class="ui ink" font-size="14">Led 5 eng · 20+ LangGraph agents, 3-tier memory + MCP caching,</text>
+    <text x="336" y="129" class="ui ink" font-size="14">500+ evals (−70% QA), 30+ data products (−80% dev), 30k KG @ 99%.</text>
+
+    <line x1="0" y1="140" x2="856" y2="140" stroke="#d5d9df" stroke-width="1"/>
+
+    <!-- Row 3: CNRS (via Uniris) -->
+    <text x="8" y="162" class="ui ink" font-size="14.5" font-weight="600">CNRS / Uniris</text>
+    <text x="8" y="179" class="ui muted" font-size="12">Paris, France</text>
+    <text x="148" y="162" class="ui ink" font-size="14" font-weight="600">Lead R&amp;D Engineer</text>
+    <text x="148" y="179" class="ui muted" font-size="12">Oct 2018 – Nov 2024</text>
+    <text x="336" y="162" class="ui ink" font-size="14">Llama 3 70B LoRA + GraphRAG, TensorRT (−65% lat, 3.2× tput,</text>
+    <text x="336" y="180" class="ui ink" font-size="14">−75% size @ 98%), MCMC threat detection (90%), k-means geo (−75%).</text>
+
+    <line x1="0" y1="190" x2="856" y2="190" stroke="#25282e" stroke-width="1.6"/>
+  </g>
+
+  <!-- ═══ SECTION 4: PATENTS, HONORS & EDUCATION ═══ -->
+  <g transform="translate({W // 2}, 1236)">
+    <rect x="-198" y="-12" width="396" height="17" rx="2" fill="#ffe872"/>
+    <text x="0" y="0" text-anchor="middle" class="hand ink" font-size="38" font-weight="700">Patents, honors &amp; education</text>
+  </g>
+
+  <g transform="translate(52, 1268)">
+    <rect x="0" y="0" width="856" height="204" fill="#ffffff"/>
+
+    <line x1="0" y1="0" x2="856" y2="0" stroke="#25282e" stroke-width="1.6"/>
+    <text x="8" y="23" class="ui muted" font-size="13">Category</text>
+    <text x="148" y="23" class="ui muted" font-size="13">Highlight</text>
+    <text x="272" y="23" class="ui muted" font-size="13">Details</text>
+    <line x1="0" y1="34" x2="856" y2="34" stroke="#25282e" stroke-width="1.6"/>
 
     <!-- Row 1: Patents -->
-    <text x="8" y="64" class="ui ink" font-size="15" font-weight="600">AI Patents</text>
-    <text x="132" y="64" class="ui fh" font-size="15" font-weight="600">3 filed</text>
-    <text x="242" y="64" class="mono ink" font-size="13">agent-construction  ·  data-products  ·  payment-prediction-ml</text>
+    <text x="8" y="61" class="ui ink" font-size="14.5" font-weight="600">AI Patents</text>
+    <text x="148" y="61" class="ui fh" font-size="14.5" font-weight="600">3 filed</text>
+    <text x="272" y="61" class="ui ink" font-size="14">Agent Construction &amp; Mgmt · Data Product Mgmt · Patient Payment ML</text>
 
-    <line x1="0" y1="78" x2="856" y2="78" stroke="#d5d9df" stroke-width="1"/>
+    <line x1="0" y1="76" x2="856" y2="76" stroke="#d5d9df" stroke-width="1"/>
 
-    <!-- Row 2: Honors -->
-    <text x="8" y="106" class="ui ink" font-size="15" font-weight="600">Honors</text>
-    <text x="132" y="106" class="ui fh" font-size="15" font-weight="600">3 awards</text>
-    <text x="242" y="106" class="ui ink" font-size="14.5">Mistral AI Hackathon <tspan class="fh" font-weight="600">1st</tspan>  ·  TotalEnergies Scholar <tspan class="fh" font-weight="600">€32k</tspan>  ·  EU Blue Horizon <tspan class="fh" font-weight="600">2020</tspan></text>
+    <!-- Row 2: Advisory & EIR -->
+    <text x="8" y="103" class="ui ink" font-size="14.5" font-weight="600">Advisory &amp; EIR</text>
+    <text x="148" y="103" class="ui fh" font-size="14.5" font-weight="600">EU &amp; India</text>
+    <text x="272" y="103" class="ui ink" font-size="14">AI Tech Advisor (Byzantine.finance, theClassment.com) · Antler EIR (Amsterdam)</text>
 
-    <line x1="0" y1="120" x2="856" y2="120" stroke="#d5d9df" stroke-width="1"/>
+    <line x1="0" y1="118" x2="856" y2="118" stroke="#d5d9df" stroke-width="1"/>
 
-    <!-- Row 3: Education -->
-    <text x="8" y="148" class="ui ink" font-size="15" font-weight="600">Education</text>
-    <text x="132" y="148" class="ui muted" font-size="15">MSc &amp; B.E.</text>
-    <text x="242" y="148" class="ui ink" font-size="14.5">MSc Data Science, <tspan font-weight="600">École Polytechnique</tspan> (Paris)  ·  B.E., National Institute of Engineering</text>
+    <!-- Row 3: Honors -->
+    <text x="8" y="145" class="ui ink" font-size="14.5" font-weight="600">Honors</text>
+    <text x="148" y="145" class="ui fh" font-size="14.5" font-weight="600">3 awards</text>
+    <text x="272" y="145" class="ui ink" font-size="14">Mistral AI Paris Hackathon <tspan class="fh" font-weight="600">1st</tspan> · TotalEnergies Scholar <tspan class="fh" font-weight="600">€32k</tspan> · EU Blue Horizon <tspan class="fh" font-weight="600">2020</tspan></text>
 
-    <line x1="0" y1="162" x2="856" y2="162" stroke="#25282e" stroke-width="1.6"/>
+    <line x1="0" y1="160" x2="856" y2="160" stroke="#d5d9df" stroke-width="1"/>
+
+    <!-- Row 4: Education -->
+    <text x="8" y="187" class="ui ink" font-size="14.5" font-weight="600">Education</text>
+    <text x="148" y="187" class="ui muted" font-size="14.5">MSc &amp; B.E.</text>
+    <text x="272" y="187" class="ui ink" font-size="14">MSc Data Science, <tspan font-weight="600">École Polytechnique</tspan> (Paris) · B.E., NIE Mysuru</text>
+
+    <line x1="0" y1="204" x2="856" y2="204" stroke="#25282e" stroke-width="1.6"/>
   </g>
 
   <!-- ═══ CLOSING NOTE (FreeHand .closing) ═══ -->
-  <g transform="translate({W // 2}, 1228) rotate(-0.8)">
+  <g transform="translate({W // 2}, 1538) rotate(-0.7)">
     <text x="0" y="0" text-anchor="middle" class="hand ink" font-size="38" font-weight="700">
-      Build agents that <tspan class="accent">measure</tspan> before they <tspan class="fh">ship</tspan>.
+      Design the <tspan class="accent">runtime</tspan>, measure the <tspan class="fh">evals</tspan>, ship at <tspan class="accent">scale</tspan>.
     </text>
   </g>
 </svg>
